@@ -1,0 +1,10 @@
+*.db
+*.db-shm
+*.db-wal
+
+/backend/bin/
+*.exe
+
+.idea/workspace.xml
+.idea/shelf/
+.vscode/

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizador de Biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Organizador de Biblioteca</h1>
+    <p id="stats" class="muted"></p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="form-title">Agregar libro</h2>
+      <form id="book-form">
+        <input type="hidden" id="book-id">
+        <label>Título <input id="title" required maxlength="255"></label>
+        <label>Autor <input id="author" required maxlength="255"></label>
+        <label>Género <input id="genre" maxlength="100"></label>
+        <label>Año <input id="year" type="number" min="0"></label>
+        <label class="check"><input id="available" type="checkbox" checked> Disponible</label>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Guardar</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancelar</button>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <input id="f-title" placeholder="Buscar por título">
+        <input id="f-author" placeholder="Buscar por autor">
+        <select id="f-available">
+          <option value="">Todos</option>
+          <option value="true">Disponibles</option>
+          <option value="false">Prestados</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Título</th><th>Autor</th><th>Género</th><th>Año</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody id="books"></tbody>
+      </table>
+      <p id="empty" class="muted" hidden>No hay libros que coincidan.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
